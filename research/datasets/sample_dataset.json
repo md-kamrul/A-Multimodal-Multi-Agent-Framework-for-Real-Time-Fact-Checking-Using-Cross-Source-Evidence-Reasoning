@@ -1,0 +1,48 @@
+[
+  {
+    "sample_id": "S001",
+    "input_type": "text",
+    "input_text": "The Earth is the third planet from the Sun in the Solar System.",
+    "ground_truth": "TRUE",
+    "claims": ["The Earth is the third planet from the Sun."],
+    "language": "en",
+    "date": "2024-01-01"
+  },
+  {
+    "sample_id": "S002",
+    "input_type": "text",
+    "input_text": "The moon is entirely made of green cheese and was discovered in 1969.",
+    "ground_truth": "FALSE",
+    "claims": ["The moon is entirely made of green cheese.", "The moon was discovered in 1969."],
+    "language": "en",
+    "date": "2024-01-01"
+  },
+  {
+    "sample_id": "S003",
+    "input_type": "text",
+    "input_text": "Vaccines contain water and microscopic tracking chips inserted by the government.",
+    "ground_truth": "MISLEADING",
+    "claims": ["Vaccines contain water.", "Vaccines contain microscopic tracking chips inserted by the government."],
+    "language": "en",
+    "date": "2024-01-01"
+  },
+  {
+    "sample_id": "S004",
+    "input_type": "text",
+    "input_text": "বাংলাদেশের রাজধানী হল ঢাকা।",
+    "ground_truth": "TRUE",
+    "claims": ["The capital of Bangladesh is Dhaka."],
+    "language": "bn",
+    "date": "2024-01-01"
+  },
+  {
+    "sample_id": "S005",
+    "input_type": "image",
+    "input_text": "Look at this UFO over New York.",
+    "image_path": null,
+    "ground_truth": "UNVERIFIABLE",
+    "claims": ["There is a UFO over New York."],
+    "language": "en",
+    "date": "2024-01-01"
+  }
+]

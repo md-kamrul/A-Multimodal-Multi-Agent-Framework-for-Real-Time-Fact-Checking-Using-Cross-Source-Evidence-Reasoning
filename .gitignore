@@ -1,0 +1,50 @@
+# Environment
+/.env
+/.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual Environment
+/.venv/
+/venv/
+env/
+
+# Data Storage (local only)
+data/uploads/
+data/images/
+data/ocr/
+data/search_results/
+data/evidence/
+data/reports/
+data/logs/
+data/evaluation/
+data/cache/
+data/*.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# EasyOCR models
+~/.EasyOCR/
+
+# Streamlit
+.streamlit/secrets.toml
