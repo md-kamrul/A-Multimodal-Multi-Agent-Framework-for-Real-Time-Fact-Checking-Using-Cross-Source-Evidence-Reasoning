@@ -8,10 +8,11 @@ class SingleLLMBaseline:
     
     def __init__(self):
         settings = get_settings()
-        self.client = AsyncOpenAI(api_key=settings.openai_api_key)
+        api_key = settings.openai_api_key or "missing-key"
+        self.client = AsyncOpenAI(api_key=api_key)
         self.model = settings.openai_model
         
-    async def fact_check(self, text: str) -> dict:
+    async def fact_check(self, text: str, image_path: str = None, url: str = None) -> dict:
         prompt = (
             "Is the following news true or false? "
             "Provide a verdict and confidence. "

@@ -71,7 +71,7 @@ def get_source_tier(url: str) -> int:
     domain = extract_domain(url)
     
     if not domain:
-        return 4 # Default unknown
+        return 5 # Invalid / empty domain is Tier 5
         
     # Check exact match
     if domain in TIER_MAPPINGS:

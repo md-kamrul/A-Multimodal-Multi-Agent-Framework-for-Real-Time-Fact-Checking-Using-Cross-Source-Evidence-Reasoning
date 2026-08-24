@@ -26,9 +26,10 @@ class ClaimAgent(BaseAgent):
                 if state.input_analysis.original_text:
                     text_to_process += state.input_analysis.original_text + "\n"
                 if state.input_analysis.extracted_text_from_image:
-                    text_to_process += state.input_analysis.extracted_text_from_image
-            else:
-                text_to_process = state.original_text or ""
+                    text_to_process += state.input_analysis.extracted_text_from_image + "\n"
+            
+            if not text_to_process.strip() and state.original_text:
+                text_to_process = state.original_text
                 
             text_to_process = text_to_process.strip()
             

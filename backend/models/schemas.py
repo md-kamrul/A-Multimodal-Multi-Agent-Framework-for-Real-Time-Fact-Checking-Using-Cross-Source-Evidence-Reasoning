@@ -475,6 +475,7 @@ class EvaluationSample(BaseModel):
     input_type: InputType = InputType.TEXT
     input_text: Optional[str] = None
     image_path: Optional[str] = None
+    url: Optional[str] = None
     claims: list[str] = Field(default_factory=list)
     ground_truth: Verdict = Verdict.UNVERIFIABLE
     claim_level_ground_truth: list[dict[str, str]] = Field(default_factory=list)
