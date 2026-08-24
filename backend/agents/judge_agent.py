@@ -61,9 +61,10 @@ class JudgeAgent(BaseAgent):
             for claim_obj in state.claim_extraction.claims:
                 claim_id = claim_obj.claim_id
                 claim_text = claim_obj.claim
+                c_type = str(getattr(claim_obj.claim_type, "value", claim_obj.claim_type)).lower()
 
                 # If claim is opinion, mark NOT_FACT_CHECKABLE
-                if claim_obj.claim_type.value == "opinion":
+                if c_type == "opinion":
                     claim_verdicts.append(
                         ClaimVerdict(
                             claim_id=claim_id,

@@ -115,8 +115,18 @@ class ClaimAgent(BaseAgent):
             self.logger.error(f"Error in {self.agent_name}: {str(e)}")
             trace.status = "error"
             trace.error_message = str(e)
-            state.error_message = str(e)
-            state.status = "error"
+            # Create a heuristic claim fallback so research and evidence agents can proceed
+            claim = Claim(
+                claim_id="C001",
+                claim=text_to_process,
+                claim_type="factual",
+                importance="high"
+            )
+            state.claim_extraction = ClaimExtractionResult(
+                claims=[claim],
+                total_claims=1,
+                factual_claims=1
+            )
             
         finally:
             trace.completed_at = datetime.utcnow().isoformat()

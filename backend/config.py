@@ -71,6 +71,7 @@ class Settings(BaseSettings):
     tier5_score: float = Field(default=0.20)
 
     # ── Ablation Experiment Flags ─────────────────────────────────────
+    enable_web_search: bool = Field(default=True)
     enable_contradiction_agent: bool = Field(default=True)
     enable_temporal_agent: bool = Field(default=True)
     enable_image_agent: bool = Field(default=True)

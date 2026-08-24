@@ -94,6 +94,8 @@ class InputAgent(BaseAgent):
             result_dict = json.loads(response_json)
             
             analysis = InputAnalysis(**result_dict)
+            if state.original_text or state.url or analysis.contains_text:
+                analysis.requires_web_search = True
             state.input_analysis = analysis
             
             trace.status = "completed"

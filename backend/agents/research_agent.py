@@ -47,7 +47,8 @@ class ResearchAgent(BaseAgent):
             seen_global_urls = set()
 
             for claim in state.claim_extraction.claims:
-                if claim.claim_type.value == "opinion":
+                c_type = str(getattr(claim.claim_type, "value", claim.claim_type)).lower()
+                if c_type == "opinion":
                     continue
 
                 research_result = WebResearchResult(claim_id=claim.claim_id)

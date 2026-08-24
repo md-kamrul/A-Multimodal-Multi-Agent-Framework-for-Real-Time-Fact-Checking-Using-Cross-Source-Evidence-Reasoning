@@ -30,7 +30,8 @@ class EvidenceAgent(BaseAgent):
             research_map = {r.claim_id: r for r in state.web_research_results}
 
             for claim in state.claim_extraction.claims:
-                if claim.claim_type == "opinion":
+                c_type = str(getattr(claim.claim_type, "value", claim.claim_type)).lower()
+                if c_type == "opinion":
                     continue
                     
                 research = research_map.get(claim.claim_id)

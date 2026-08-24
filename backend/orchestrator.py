@@ -170,11 +170,18 @@ class FactCheckOrchestrator:
 
             # Check if we have verifiable claims
             factual_claims = []
-            if state.claim_extraction:
-                factual_claims = [
-                    c for c in state.claim_extraction.claims
-                    if c.claim_type == ClaimType.FACTUAL
-                ]
+            if state.claim_extraction and state.claim_extraction.claims:
+                for c in state.claim_extraction.claims:
+                    c_type_str = str(getattr(c.claim_type, "value", c.claim_type)).lower()
+                    if c_type_str in ("factual", "claimtype.factual") or c.claim_type == ClaimType.FACTUAL:
+                        factual_claims.append(c)
+
+                # Fallback: If no claim was explicitly marked factual, treat all non-opinion claims as factual
+                if not factual_claims:
+                    factual_claims = [
+                        c for c in state.claim_extraction.claims
+                        if str(getattr(c.claim_type, "value", c.claim_type)).lower() != "opinion"
+                    ]
 
             if not factual_claims:
                 self.logger.info("No factual claims to verify")
@@ -190,7 +197,7 @@ class FactCheckOrchestrator:
                 return state
 
             # ── Step 4: Web Research ─────────────────────────────────
-            if input_analysis.requires_web_search:
+            if self.settings.enable_web_search and (input_analysis.requires_web_search or factual_claims):
                 state = await self._run_agent(
                     self._research_agent, state, "Web Research", 0.45
                 )
