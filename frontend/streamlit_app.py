@@ -132,21 +132,6 @@ def submit_text(text: str, lang: str):
         return response.json()
     except Exception as e:
         st.error(f"API Error: {str(e)}")
-        return None
-
-def submit_url(url: str, lang: str):
-    try:
-        response = httpx.post(
-            f"{st.session_state.backend_url}/api/fact-check/url",
-            json={"url": url, "language": "bn" if lang == "বাংলা" else "en"},
-            timeout=10.0
-        )
-        response.raise_for_status()
-        return response.json()
-    except Exception as e:
-        st.error(f"API Error: {str(e)}")
-        return None
-
 def submit_image(image_file, text_context: str, lang: str):
     try:
         files = {"image": (image_file.name, image_file, image_file.type)}
@@ -223,7 +208,7 @@ with st.sidebar:
 # 1. Input Section
 if not st.session_state.is_processing and not st.session_state.result:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-    tab1, tab2, tab3 = st.tabs(["📝 Text Input", "🖼️ Image Upload", "🔗 URL"])
+    tab1, tab2 = st.tabs(["📝 Text Input", "🖼️ Image Upload"])
     
     with tab1:
         text_input = st.text_area("Enter claim or article text to fact-check:", height=150)
@@ -249,18 +234,6 @@ if not st.session_state.is_processing and not st.session_state.result:
                     st.rerun()
             else:
                 st.warning("Please upload an image.")
-                
-    with tab3:
-        url_input = st.text_input("Enter article or post URL:")
-        if st.button("✓ Fact Check URL"):
-            if url_input:
-                res = submit_url(url_input, st.session_state.language)
-                if res and "fact_check_id" in res:
-                    st.session_state.fact_check_id = res["fact_check_id"]
-                    st.session_state.is_processing = True
-                    st.rerun()
-            else:
-                st.warning("Please enter a URL.")
     st.markdown("</div>", unsafe_allow_html=True)
 
 # 2. Progress Section

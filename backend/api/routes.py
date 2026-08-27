@@ -32,7 +32,6 @@ from backend.models.schemas import (
     FactCheckState,
     FactCheckStatusResponse,
     TextFactCheckRequest,
-    URLFactCheckRequest,
 )
 
 logger = logging.getLogger(__name__)
@@ -229,30 +228,7 @@ async def fact_check_mixed(
     )
 
 
-# ── URL Fact Check ───────────────────────────────────────────────────
 
-
-@router.post("/api/fact-check/url", tags=["Fact Check"])
-async def fact_check_url(
-    request: URLFactCheckRequest, background_tasks: BackgroundTasks
-):
-    """Submit a URL for fact checking."""
-    fact_check_id = f"fc-{uuid.uuid4().hex[:12]}"
-    logger.info("Received URL fact-check: %s → %s", fact_check_id, request.url)
-
-    background_tasks.add_task(
-        _run_fact_check,
-        fact_check_id=fact_check_id,
-        text=request.url,  # Orchestrator will handle URL extraction
-        url=request.url,
-    )
-
-    return FactCheckStatusResponse(
-        fact_check_id=fact_check_id,
-        status="running",
-        progress_percent=0.0,
-        current_agent="Queued",
-    )
 
 
 # ── Get Fact Check Status/Result ─────────────────────────────────────
