@@ -134,6 +134,52 @@ Navigate to `http://localhost:8501` in your browser.
 
 ## Evaluation
 
+Run the terminal evaluator against the 30-claim dataset. Each claim is sent
+through the real multi-agent pipeline and the pipeline's overall verdict is
+compared with the dataset's `claim_verdict`.
+
+### Step-by-step evaluation
+
+1. Activate the virtual environment and install dependencies:
+
+   ```bash
+   cd /Users/kamrul/Developer/cse498RNew
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+2. Configure an OpenAI API key. The pipeline also uses web search, so configure
+   any search provider required by your `.env` settings:
+
+   ```bash
+   cp .env.example .env
+   # Edit .env and set OPENAI_API_KEY and search settings as needed.
+   ```
+
+3. Run a one-claim smoke test:
+
+   ```bash
+   python -m evaluation.evaluate \
+     --dataset data/evaluation/eval_dataset_40claims.json \
+     --limit 1
+   ```
+
+4. Run the complete evaluation:
+
+   ```bash
+   python -m evaluation.evaluate \
+     --dataset data/evaluation/eval_dataset_40claims.json \
+     --output data/evaluation/results.json
+   ```
+
+5. Read the terminal output for exact accuracy and macro accuracy. The JSON
+   report also contains each claim's expected verdict, predicted verdict,
+   duration, errors, per-verdict accuracy, and confusion matrix.
+
+The evaluator exits with status `0` after a completed run and status `2` when
+the dataset cannot be loaded or validated. A pipeline failure is recorded as
+an error result rather than silently counted as correct.
+
 Run experiments:
 
 ```python
