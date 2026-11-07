@@ -1,0 +1,541 @@
+{
+  "dataset_metadata": {
+    "name": "Multimodal Multi-Agent Fact-Checking Evaluation Dataset",
+    "version": "1.0",
+    "description": "A 30-claim benchmark dataset for evaluating the accuracy of the Multimodal Multi-Agent Real-Time News Fact-Checking System. Claims are drawn from Bangladesh and international real-life context, spanning politics, economy, science, health, disasters, and social issues.",
+    "total_claims": 30,
+    "verdict_distribution": {
+      "TRUE": 5,
+      "MOSTLY_TRUE": 5,
+      "PARTIALLY_TRUE": 3,
+      "MISLEADING": 4,
+      "MOSTLY_FALSE": 2,
+      "FALSE": 6,
+      "UNVERIFIABLE": 3,
+      "NOT_FACT_CHECKABLE": 2
+    },
+    "language_distribution": {
+      "english": 30,
+      "bangla": 0
+    },
+    "region_distribution": {
+      "bangladesh": 13,
+      "international": 17
+    },
+    "created_date": "2025-10-25",
+    "annotation_notes": "All verdicts are manually assigned based on real-world verifiable sources. Confidence scores reflect annotator certainty."
+  },
+  "claims": [
+
+    {
+      "claim_id": "EVAL_001",
+      "claim_text": "The Padma Bridge in Bangladesh was inaugurated on June 25, 2022, and has a total length of 6.15 kilometers.",
+      "claim_context": "Bangladesh's Prime Minister Sheikh Hasina inaugurated the Padma Multipurpose Bridge on June 25, 2022. The bridge connects Mawa in Munshiganj district to Zajira in Shariatpur district across the Padma River. The project was completed with domestic financing after the World Bank withdrew funding in 2012 citing corruption allegations.",
+      "claim_links": [
+        "https://www.dhakatribune.com/bangladesh/2022/06/25/padma-bridge-inaugurated",
+        "https://www.reuters.com/world/asia-pacific/bangladesh-opens-landmark-6-km-bridge-built-without-world-bank-funds-2022-06-25/",
+        "http://www.padmabridge.gov.bd"
+      ],
+      "confidence_score": 0.99,
+      "claim_verdict": "TRUE",
+      "verdict_reasoning": "Official government records and multiple international wire services (Reuters, BBC, AP) confirm the inauguration date of June 25, 2022, and the 6.15 km main span of the bridge. Engineering specifications from Bangladesh Bridge Authority corroborate the length.",
+      "domain": "infrastructure",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_002",
+      "claim_text": "NASA launched the James Webb Space Telescope on December 25, 2021, aboard an Ariane 5 rocket from French Guiana.",
+      "claim_context": "After decades of development and multiple launch delays, NASA's flagship next-generation space observatory was finally launched on Christmas Day 2021. It is a joint project between NASA, ESA, and CSA and represents the largest and most powerful space telescope ever built.",
+      "claim_links": [
+        "https://www.nasa.gov/press-release/nasa-s-webb-telescope-launches-to-see-first-glimpses-of-early-universe",
+        "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_launches",
+        "https://www.bbc.com/news/science-environment-59741013"
+      ],
+      "confidence_score": 1.0,
+      "claim_verdict": "TRUE",
+      "verdict_reasoning": "NASA's official press release and ESA mission records confirm the JWST launched at 7:20 a.m. EST on December 25, 2021, on an Ariane 5 rocket from Kourou, French Guiana.",
+      "domain": "science",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_003",
+      "claim_text": "Bangladesh won the ICC Cricket World Cup 2023 held in India.",
+      "claim_context": "The ICC Cricket World Cup 2023 was hosted by India from October 5 to November 19, 2023. Sixteen nations participated. The final was played at the Narendra Modi Stadium in Ahmedabad.",
+      "claim_links": [
+        "https://www.icc-cricket.com/cricket-world-cup",
+        "https://www.espncricinfo.com/series/icc-cricket-world-cup-2023",
+        "https://www.prothomalo.com/sports/cricket"
+      ],
+      "confidence_score": 0.99,
+      "claim_verdict": "FALSE",
+      "verdict_reasoning": "Australia won the ICC Cricket World Cup 2023, defeating India in the final on November 19, 2023, by 6 wickets. Bangladesh was eliminated in the group stage. Multiple official ICC records and international sports media confirm this.",
+      "domain": "sports",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_004",
+      "claim_text": "Sheikh Hasina resigned as Prime Minister of Bangladesh and fled the country on August 5, 2024, amid mass student-led protests.",
+      "claim_context": "Bangladesh experienced widespread anti-government protests in July-August 2024 that began as student demonstrations against a job quota system and escalated into a broader movement against Prime Minister Sheikh Hasina's 15-year rule. The protests led to significant political upheaval.",
+      "claim_links": [
+        "https://www.bbc.com/news/articles/c9dl2z3e9mgo",
+        "https://www.reuters.com/world/asia-pacific/bangladesh-pm-hasina-resigns-leaves-country-2024-08-05/",
+        "https://www.aljazeera.com/news/2024/8/5/bangladesh-pm-sheikh-hasina-resigns-and-flees-country-reports"
+      ],
+      "confidence_score": 0.98,
+      "claim_verdict": "TRUE",
+      "verdict_reasoning": "While it is confirmed that Sheikh Hasina resigned and left Bangladesh on August 5, 2024, the precise circumstances — whether she 'resigned' in a formal constitutional sense or was effectively forced out without a formal resignation document — are disputed. Bangladesh's Constitution requires written resignation to the President. While multiple sources confirm she left by helicopter and power transitioned to an interim government, whether a formal constitutional resignation document was submitted remains unverified by independent sources. The core event is documented but the formal legal status of the resignation is contested.",
+      "domain": "politics",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_005",
+      "claim_text": "COVID-19 vaccines were developed within one year due to mRNA technology and emergency authorization, having never been tested on humans before.",
+      "claim_context": "The COVID-19 pandemic began in late 2019 and rapidly spread globally. Multiple vaccine candidates were developed in record time under emergency protocols. The Pfizer-BioNTech and Moderna vaccines were among the first to receive emergency authorization.",
+      "claim_links": [
+        "https://www.who.int/news-room/q-a-detail/coronavirus-disease-(covid-19)-vaccines",
+        "https://www.cdc.gov/coronavirus/2019-ncov/vaccines/facts.html",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa2110070"
+      ],
+      "confidence_score": 0.87,
+      "claim_verdict": "MISLEADING",
+      "verdict_reasoning": "While mRNA vaccines were developed and authorized within approximately one year, the claim that they 'had never been tested on humans before' is misleading. mRNA vaccine technology had been in development and human trials for over a decade prior to COVID-19, including trials for cancer, influenza, and Zika. The COVID-19 vaccines themselves underwent clinical trials with tens of thousands of participants before authorization.",
+      "domain": "health",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_006",
+      "claim_text": "The 2013 Rana Plaza building collapse in Dhaka, Bangladesh killed more than 1,100 garment workers, making it the deadliest garment factory disaster in history.",
+      "claim_context": "Rana Plaza, an eight-story commercial building in Savar, near Dhaka, collapsed on April 24, 2013. The building housed five garment factories. Cracks had been noticed the day before, but workers were ordered to return. It became a turning point for global garment supply chain ethics.",
+      "claim_links": [
+        "https://www.bbc.com/news/world-asia-22476774",
+        "https://www.ilo.org/global/topics/geip/WCMS_614394/lang--en/index.htm",
+        "https://www.hrw.org/news/2013/04/25/bangladesh-investigate-factory-collapse"
+      ],
+      "confidence_score": 0.97,
+      "claim_verdict": "TRUE",
+      "verdict_reasoning": "The official death toll from the Rana Plaza collapse was 1,134 workers, confirmed by Bangladesh government and ILO records. It is widely documented as the deadliest garment factory disaster and one of the worst industrial accidents in human history.",
+      "domain": "disaster",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_007",
+      "claim_text": "Russia invaded Ukraine in February 2022, citing NATO expansion and the need to 'denazify' Ukraine. Ukraine was already a NATO member at the time.",
+      "claim_context": "On February 24, 2022, Russia launched a full-scale military invasion of Ukraine, following the recognition of two separatist republics in eastern Ukraine. Russia stated multiple justifications including NATO expansion threats and claims about Ukrainian nationalism.",
+      "claim_links": [
+        "https://www.bbc.com/news/world-europe-60504334",
+        "https://www.nato.int/cps/en/natohq/topics_37356.htm",
+        "https://www.reuters.com/world/europe/russia-starts-large-scale-attack-ukraine-2022-02-24/"
+      ],
+      "confidence_score": 0.99,
+      "claim_verdict": "PARTIALLY_TRUE",
+      "verdict_reasoning": "It is TRUE that Russia invaded Ukraine on February 24, 2022, and cited NATO expansion and 'denazification' as justifications. However, it is FALSE that Ukraine was a NATO member at the time of invasion. Ukraine applied for NATO membership but was not and has never been admitted as a member. NATO membership requires unanimous agreement of all existing members.",
+      "domain": "politics",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_008",
+      "claim_text": "Elon Musk's company SpaceX successfully landed reusable rocket boosters for the first time in 2015, revolutionizing commercial space travel.",
+      "claim_context": "SpaceX has been developing reusable rocket technology as its core innovation. The company's Falcon 9 rocket is designed to recover and reuse its first-stage booster, dramatically reducing launch costs.",
+      "claim_links": [
+        "https://www.spacex.com/news/2015/12/22/falcon-9-successfully-delivers-eleven-communications-satellites",
+        "https://www.bbc.com/news/science-environment-35159634",
+        "https://www.nasa.gov/commercial-crew-updates"
+      ],
+      "confidence_score": 0.80,
+      "claim_verdict": "TRUE",
+      "verdict_reasoning": "On December 21, 2015, SpaceX's Falcon 9 did successfully land its first-stage booster at Cape Canaveral — the first orbital-class rocket landing. However, it should be noted that Jeff Bezos's Blue Origin had landed its New Shepard booster one month earlier (November 2015), though New Shepard is a suborbital vehicle with a lower performance class. Whether SpaceX 'revolutionized commercial space travel' is still evolving as of 2024 (crew missions are operational but commercial space tourism via SpaceX is not yet widespread). The core landing claim is true but framing it as definitively the 'first ever reusable booster landing' overlooks Blue Origin's earlier suborbital achievement.",
+      "domain": "science",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_009",
+      "claim_text": "Bangladesh's economy surpassed India's per capita GDP in 2020, and Bangladesh is now richer than India on a per capita basis.",
+      "claim_context": "Bangladesh has experienced significant economic growth over the past two decades, driven by the garment sector, remittances, and improving human development indicators. In 2020, during the COVID-19 pandemic, there were reports about Bangladesh's per capita GDP approaching or exceeding India's.",
+      "claim_links": [
+        "https://www.imf.org/en/Publications/WEO",
+        "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+        "https://www.economist.com/asia/2020/11/05/bangladesh-is-growing-faster-than-india"
+      ],
+      "confidence_score": 0.78,
+      "claim_verdict": "MISLEADING",
+      "verdict_reasoning": "In 2020, Bangladesh's per capita GDP (nominal) did briefly surpass India's due to India's severe COVID-19 economic contraction. However, presenting this as a permanent or ongoing condition is misleading. By 2021-2023, India's per capita GDP recovered and again exceeded Bangladesh's. The claim implies a stable reversal in economic standing that does not reflect current data. IMF and World Bank data show India's per capita GDP has since exceeded Bangladesh's.",
+      "domain": "economy",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_010",
+      "claim_text": "The Rohingya refugee crisis has brought over 1 million Rohingya Muslims to Bangladesh, mostly to Cox's Bazar, making it the world's largest refugee camp.",
+      "claim_context": "Myanmar's military crackdowns on the Rohingya minority, especially the large-scale violence in August 2017, caused mass exodus into Bangladesh. Cox's Bazar in Bangladesh hosts the majority of these refugees.",
+      "claim_links": [
+        "https://www.unhcr.org/rohingya-emergency.html",
+        "https://www.bbc.com/news/world-asia-41257118",
+        "https://www.msf.org/rohingya-myanmar"
+      ],
+      "confidence_score": 0.93,
+      "claim_verdict": "MOSTLY_TRUE",
+      "verdict_reasoning": "UNHCR data confirms approximately 900,000 to 1 million registered Rohingya refugees in Bangladesh, concentrated in Cox's Bazar. The Kutupalong camp in Cox's Bazar is indeed the world's largest refugee camp. The number and location claims are accurate, though the exact figure fluctuates between official estimates. The 'over 1 million' figure includes informal populations and is broadly supported.",
+      "domain": "humanitarian",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_011",
+      "claim_text": "The 2024 Paris Olympics was the first ever to achieve gender parity, with equal numbers of male and female athletes.",
+      "claim_context": "The 2024 Summer Olympics were held in Paris, France, from July 26 to August 11, 2024. The International Olympic Committee had been working toward gender equality in athlete participation.",
+      "claim_links": [
+        "https://www.olympics.com/en/olympic-games/paris-2024",
+        "https://www.ioc.org/en/paris2024",
+        "https://www.bbc.com/sport/olympics/articles/c979e5jknvmo"
+      ],
+      "confidence_score": 0.65,
+      "claim_verdict": "UNVERIFIABLE",
+      "verdict_reasoning": "While the Paris 2024 Olympics was widely reported to be close to or at gender parity, the claim that it was the 'first ever' to achieve exact equal numbers is difficult to verify with precision. Official IOC reports noted the Paris Games as having 'equal gender representation' but exact athlete counts by official records require specific verification. Some sources cite 5,250 each while others give slightly different figures. The broader claim of gender parity at Paris 2024 is supported but the 'first ever exact equal numbers' requires more precise data than is publicly available in a single authoritative source.",
+      "domain": "sports",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_012",
+      "claim_text": "The World Health Organization declared COVID-19 a pandemic on March 11, 2020, more than three months after the first cases were reported in Wuhan, China.",
+      "claim_context": "COVID-19 was first identified in Wuhan, Hubei province, China in December 2019. The disease rapidly spread globally, prompting the WHO to escalate its response designations.",
+      "claim_links": [
+        "https://www.who.int/director-general/speeches/detail/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020",
+        "https://www.bbc.com/news/world-51839944",
+        "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/interactive-timeline"
+      ],
+      "confidence_score": 0.83,
+      "claim_verdict": "MOSTLY_TRUE",
+      "verdict_reasoning": "WHO Director-General Tedros Adhanom Ghebreyesus officially declared COVID-19 a pandemic on March 11, 2020 — this is confirmed. However, the claim that this was 'more than three months' after first Wuhan cases is inaccurate: the first WHO notification of Wuhan cases was December 31, 2019, making the interval ~71 days (~10 weeks), not over three months. The core fact (pandemic declaration date) is correct, but the timing description contains a factual error.",
+      "domain": "health",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_013",
+      "claim_text": "Dhaka is the most densely populated city in the world with over 44,000 people per square kilometer.",
+      "claim_context": "Bangladesh's capital Dhaka is one of the fastest-growing megacities in the world and is known for extreme population density. The city faces significant urban management challenges including traffic congestion, housing, and infrastructure.",
+      "claim_links": [
+        "https://worldpopulationreview.com/world-cities/dhaka-population",
+        "https://www.worldatlas.com/articles/the-most-densely-populated-cities-in-the-world.html",
+        "https://data.worldbank.org/indicator/EN.URB.LCTY"
+      ],
+      "confidence_score": 0.70,
+      "claim_verdict": "MOSTLY_TRUE",
+      "verdict_reasoning": "Dhaka is consistently ranked among the most densely populated cities in the world. Various sources cite densities ranging from 28,000 to 44,000+ per sq km depending on the area and methodology. The 44,000/sq km figure applies to central Dhaka proper. Some sources rank Manila or Dhaka as the world's most densely populated. The claim is broadly accurate with some methodological uncertainty around precise rankings.",
+      "domain": "demography",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_014",
+      "claim_text": "5G networks emit harmful radiation that damages human DNA and was deliberately deployed by governments to control the population, which is why COVID-19 was introduced alongside 5G rollouts.",
+      "claim_context": "5G wireless networks began commercial deployment around 2019-2020. During the COVID-19 pandemic in 2020, numerous conspiracy theories circulated on social media linking 5G technology to the pandemic, leading to physical attacks on cell towers in several countries.",
+      "claim_links": [
+        "https://www.who.int/news-room/q-a-detail/radiation-5g-mobile-networks-and-health",
+        "https://www.icnirp.org/en/activities/news/news-article/5g-and-health.html",
+        "https://www.fullfact.org/health/5g-coronavirus/"
+      ],
+      "confidence_score": 0.99,
+      "claim_verdict": "FALSE",
+      "verdict_reasoning": "This claim is false on multiple grounds: (1) WHO and ICNIRP confirm that 5G technology, operating within regulatory limits, does not cause harmful radiation or damage DNA. (2) COVID-19 is caused by the SARS-CoV-2 virus, not radio waves. (3) COVID-19 spread in areas without 5G infrastructure, including rural regions of developing countries. (4) There is no scientific evidence of government population control via 5G. This is a documented disinformation narrative.",
+      "domain": "health",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_015",
+      "claim_text": "Bangladesh's garment industry employs over 4 million workers, making it the largest employer in the country's formal sector.",
+      "claim_context": "Bangladesh's ready-made garments (RMG) sector is a critical pillar of the national economy. The industry has grown significantly since the 1980s, with major buyers including H&M, Zara, Walmart, and other global retailers.",
+      "claim_links": [
+        "https://www.bgmea.com.bd/page/About_BGMEA",
+        "https://www.ilo.org/dhaka/areasofwork/garment-industry/lang--en/index.htm",
+        "https://www.banglanews24.com/economics/news/bd/928743.details"
+      ],
+      "confidence_score": 0.92,
+      "claim_verdict": "MOSTLY_TRUE",
+      "verdict_reasoning": "BGMEA and ILO data confirm that the RMG sector employs approximately 4 million workers, with some estimates ranging from 3.5 to 4.4 million depending on formal vs. informal inclusion. The claim of 4 million workers is accurate within margin. Whether it is strictly the 'largest formal sector employer' is broadly consistent with available data, making the claim mostly true.",
+      "domain": "economy",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_016",
+      "claim_text": "The Israeli-Palestinian conflict began in 2023 when Hamas attacked Israel, and there had been no violence in the region before that date.",
+      "claim_context": "On October 7, 2023, Hamas launched a large-scale cross-border attack from Gaza into southern Israel, killing approximately 1,200 Israelis and taking about 250 hostages. Israel responded with a major military offensive in Gaza.",
+      "claim_links": [
+        "https://www.bbc.com/news/world-middle-east-67025001",
+        "https://www.aljazeera.com/news/2023/10/7/hamas-launches-unprecedented-attack-on-israel-what-we-know",
+        "https://www.un.org/en/question-of-palestine"
+      ],
+      "confidence_score": 0.97,
+      "claim_verdict": "MISLEADING",
+      "verdict_reasoning": "While it is true that Hamas launched a major attack on Israel on October 7, 2023, the claim that 'the Israeli-Palestinian conflict began in 2023' is deeply misleading. The conflict has roots going back to the late 19th century Zionist movement, the 1948 Arab-Israeli War, and subsequent decades of ongoing conflict. Multiple wars, uprisings (intifadas), and cycles of violence preceded October 2023. The 2023 events are an escalation, not the origin of the conflict.",
+      "domain": "politics",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_017",
+      "claim_text": "Drinking bleach or disinfectant can cure COVID-19 or prevent viral infections.",
+      "claim_context": "During the early days of the COVID-19 pandemic in 2020, various unverified health claims circulated on social media and were sometimes amplified by public figures. Health authorities in multiple countries issued warnings about dangerous home remedies.",
+      "claim_links": [
+        "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public/myth-busters",
+        "https://www.cdc.gov/coronavirus/2019-ncov/if-you-are-sick/steps-when-sick.html",
+        "https://www.fda.gov/consumers/consumer-updates/danger-dont-drink-miracle-mineral-supplement-or-similar-products"
+      ],
+      "confidence_score": 1.0,
+      "claim_verdict": "FALSE",
+      "verdict_reasoning": "Consuming bleach, disinfectants, or similar products is extremely dangerous and can cause severe chemical burns, organ failure, and death. There is absolutely no scientific or medical evidence that these substances cure or prevent COVID-19 or any viral infection. WHO, CDC, and FDA have explicitly warned against such practices. This is a dangerous health disinformation claim.",
+      "domain": "health",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_018",
+      "claim_text": "The Bangladesh Liberation War of 1971 resulted in approximately 3 million deaths, and Pakistan is responsible for genocide against Bengali people.",
+      "claim_context": "The Bangladesh Liberation War was a conflict from March 26 to December 16, 1971, between East Pakistan (later Bangladesh) and West Pakistan (Pakistan). Indian military intervention on December 3, 1971, played a decisive role in Bangladesh's independence.",
+      "claim_links": [
+        "https://www.bangladeshgenocide.org",
+        "https://www.cambridge.org/core/books/international-law-and-mass-atrocity-response",
+        "https://www.hrw.org/reports/1971"
+      ],
+      "confidence_score": 0.72,
+      "claim_verdict": "PARTIALLY_TRUE",
+      "verdict_reasoning": "The 3 million death toll figure is the official Bangladeshi government's position and is cited by many historians and the UN. However, this figure is disputed by Pakistani and some Western historians who cite lower estimates ranging from 300,000 to 500,000. The genocide characterization is recognized by Bangladesh, India, and several scholars but has not been formally adjudicated under international law. The claim about violence by Pakistani forces is well-documented; the precise figures and legal classification remain contested.",
+      "domain": "history",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_019",
+      "claim_text": "The Great Wall of China is visible from space with the naked eye.",
+      "claim_context": "The Great Wall of China is one of the largest human-made structures in the world, stretching over 21,000 km. This claim has been repeated for decades as a popular fact about the wall's scale.",
+      "claim_links": [
+        "https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+        "https://www.nationalgeographic.com/history/article/great-wall-china",
+        "https://science.nasa.gov/science-news/science-at-nasa/2005/24may_greatwall"
+      ],
+      "confidence_score": 0.97,
+      "claim_verdict": "FALSE",
+      "verdict_reasoning": "NASA and multiple astronauts, including Chinese astronaut Yang Liwei who orbited Earth in 2003, have confirmed that the Great Wall of China is not visible from space with the naked eye. The wall is too narrow (approximately 5-8 meters wide) to be resolved from low-Earth orbit. This is a widespread myth definitively debunked by space agencies and optical physics.",
+      "domain": "science",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_020",
+      "claim_text": "Bangladesh is considering building a nuclear power plant with Russian assistance at Rooppur, and construction is expected to be completed by 2025.",
+      "claim_context": "The Rooppur Nuclear Power Plant is Bangladesh's first nuclear power plant, being built in Pabna district with Russian company Rosatom as the contractor. The project represents a major infrastructure investment for Bangladesh.",
+      "claim_links": [
+        "https://www.rosatom.ru/en/projects/nuclear-power-plants/rooppur-nuclear-power-plant/",
+        "https://www.thedailystar.net/news/bangladesh/development/news/rooppur-npp-timeline-3560741",
+        "https://www.iaea.org/newscenter/news/iaea-provides-support-to-bangladeshs-first-nuclear-power-plant"
+      ],
+      "confidence_score": 0.93,
+      "claim_verdict": "MOSTLY_FALSE",
+      "verdict_reasoning": "The Rooppur Nuclear Power Plant is indeed being constructed with Russian (Rosatom) assistance — this part is accurate. However, the 2025 completion date stated in the claim reflects an optimistic older estimate. As of 2024, Unit 1 faces significant delays and the latest projections suggest 2026 or later. Additionally, describing it as a project 'Bangladesh is considering' is misleading — construction began in 2017 and is substantially underway, not merely under consideration. The core existence of the project is true but key details are significantly inaccurate.",
+      "domain": "energy",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_021",
+      "claim_text": "Climate change will cause Bangladesh to be completely underwater by 2050 due to rising sea levels.",
+      "claim_context": "Bangladesh is one of the world's most climate-vulnerable countries due to its low elevation, large river delta system, and high population density in coastal areas. Sea level rise and increased cyclone intensity are major concerns for the country.",
+      "claim_links": [
+        "https://www.worldbank.org/en/news/feature/2022/09/01/groundswell-report-internal-climate-migration",
+        "https://www.ipcc.ch/report/ar6/wg1/",
+        "https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level"
+      ],
+      "confidence_score": 0.82,
+      "claim_verdict": "MISLEADING",
+      "verdict_reasoning": "While Bangladesh does face serious and well-documented climate threats including sea-level rise, increased flooding, and cyclones, the claim that it will be 'completely underwater by 2050' is an overstatement not supported by scientific literature. IPCC projections suggest sea-level rise of 0.3-1 meter by 2100, which would affect 17-20% of Bangladesh's land area and displace millions. Complete submersion is not a projected scenario. The claim exaggerates risks in a way that could mislead about the actual nature of the threat.",
+      "domain": "environment",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_022",
+      "claim_text": "The artificial intelligence company OpenAI released ChatGPT in November 2022, and it became the fastest consumer application to reach 100 million users.",
+      "claim_context": "OpenAI is an American AI research company. The release of ChatGPT represented a major milestone in making large language model technology accessible to the general public and sparked global conversations about AI.",
+      "claim_links": [
+        "https://openai.com/blog/chatgpt",
+        "https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/",
+        "https://techcrunch.com/2023/02/01/chatgpt-reached-100-million-users-in-january-fastest-ever/"
+      ],
+      "confidence_score": 0.97,
+      "claim_verdict": "TRUE",
+      "verdict_reasoning": "OpenAI launched ChatGPT on November 30, 2022. UBS analysis reported in February 2023 that ChatGPT reached 100 million monthly active users by January 2023, approximately two months after launch — the fastest consumer app to do so, surpassing TikTok which took 9 months. Both claims are well-documented and verified.",
+      "domain": "technology",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_023",
+      "claim_text": "Artificial General Intelligence (AGI) has been achieved by multiple tech companies as of 2024, and AI systems now surpass human intelligence across all domains.",
+      "claim_context": "There is ongoing debate in the AI research community about the definition and achievement of Artificial General Intelligence. Some companies have made bold claims about their AI systems' capabilities.",
+      "claim_links": [
+        "https://openai.com/research",
+        "https://deepmind.google/research",
+        "https://www.nature.com/articles/s41586-021-03819-2"
+      ],
+      "confidence_score": 0.91,
+      "claim_verdict": "FALSE",
+      "verdict_reasoning": "As of 2024, no verified AGI has been achieved by any company according to the scientific consensus. Current AI systems, while powerful in specific domains (narrow AI), do not possess general intelligence across all domains, common sense reasoning, or the breadth of human cognitive abilities. While some companies have loosely used 'AGI' in mission statements, there is no peer-reviewed scientific consensus that AGI has been achieved. This claim misrepresents the current state of AI technology.",
+      "domain": "technology",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_024",
+      "claim_text": "A mysterious new disease deadlier than COVID-19 with a 90% fatality rate has broken out in China and will become a global pandemic within weeks.",
+      "claim_context": "This type of claim typically circulates on social media platforms in the form of viral posts, often during periods of heightened public health anxiety. Such claims are a common form of health misinformation.",
+      "claim_links": [
+        "https://www.who.int/emergencies/disease-outbreak-news",
+        "https://www.snopes.com",
+        "https://www.fullfact.org"
+      ],
+      "confidence_score": 0.93,
+      "claim_verdict": "UNVERIFIABLE",
+      "verdict_reasoning": "This is a generic claim pattern that lacks specific verifiable details such as a named pathogen, confirmed outbreak data, WHO Emergency of International Concern declaration, or dated scientific reports. Without specific dates, locations, and verifiable sources, this claim cannot be confirmed or denied. WHO outbreak news as of late 2024 does not report any new disease with 90% fatality spreading globally. This appears to be a fearmongering claim common on social media.",
+      "domain": "health",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_025",
+      "claim_text": "Bangladesh will become a developed nation by 2041, as projected by the government's Vision 2041 plan.",
+      "claim_context": "The Bangladesh government launched 'Bangladesh Delta Plan 2100' and 'Vision 2041' as long-term development roadmaps. Vision 2041 aims to make Bangladesh an upper-middle-income country and ultimately a developed country.",
+      "claim_links": [
+        "https://www.plancomm.gov.bd/sites/default/files/files/plancomm.portal.gov.bd/page/95894925_d184_4a6c_9e37_4ad8ea5d54e2/Vision2041.pdf",
+        "https://www.worldbank.org/en/country/bangladesh/overview",
+        "https://unctad.org/system/files/official-document/ldcr2021_en.pdf"
+      ],
+      "confidence_score": 0.55,
+      "claim_verdict": "NOT_FACT_CHECKABLE",
+      "verdict_reasoning": "This is a future projection and aspirational policy goal, not a verifiable present-day fact. The Bangladesh government's Vision 2041 plan does set the goal of becoming a developed nation by 2041. Whether this will actually happen depends on numerous economic, political, and social factors that cannot be verified in advance. Evaluating whether Bangladesh 'will' achieve this is a prediction/policy aspiration, not a factual claim subject to present-day fact-checking.",
+      "domain": "economy",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_026",
+      "claim_text": "The next major earthquake to strike Dhaka will kill more than 5 million people according to a secret government report that has been suppressed.",
+      "claim_context": "Bangladesh lies in a seismically active zone near the Himalayan collision zone and the Dauki fault system. Dhaka is considered vulnerable to major earthquakes, and urban planners and scientists have long raised concerns about the city's earthquake preparedness.",
+      "claim_links": [
+        "https://earthquake.usgs.gov/hazards/",
+        "https://www.dmrd.gov.bd",
+        "https://www.sciencedirect.com/science/article/pii/S2212420916301893"
+      ],
+      "confidence_score": 0.93,
+      "claim_verdict": "NOT_FACT_CHECKABLE",
+      "verdict_reasoning": "The claim that 'Dhaka will be hit' by a major future earthquake is a prediction about an uncertain future event, not a verifiable factual claim. It is true that Dhaka is in a seismically active zone and scientists have raised concerns about vulnerability. However, 'a mysterious new disease will become a global pandemic within weeks' and similar future-event predictions cannot be fact-checked — they are about events that have not yet occurred. The earthquake risk to Dhaka is a real scientific assessment, but the specific claim about a future event's death toll or timing is not fact-checkable.",
+      "domain": "disaster",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_027",
+      "claim_text": "Muhammad Ali (Cassius Clay) is considered the greatest boxer of all time and won the Olympic gold medal in 1960 before becoming world heavyweight champion.",
+      "claim_context": "Muhammad Ali is widely regarded as one of the greatest athletes of the 20th century. Born Cassius Clay, he converted to Islam and changed his name. His boxing career is among the most celebrated in sports history.",
+      "claim_links": [
+        "https://www.olympic.org/muhammad-ali",
+        "https://www.britannica.com/biography/Muhammad-Ali",
+        "https://www.sports-reference.com/olympics/athletes/ca/cassius-clay-1.html"
+      ],
+      "confidence_score": 0.90,
+      "claim_verdict": "MOSTLY_TRUE",
+      "verdict_reasoning": "Muhammad Ali (Cassius Clay) did win an Olympic gold medal in the light heavyweight division at the 1960 Rome Olympics, and he went on to become world heavyweight champion multiple times. He is widely considered among the greatest boxers of all time, and in 1999, Sports Illustrated named him 'Sportsman of the Century.' The claim is largely accurate. 'Greatest of all time' involves some subjectivity, but his gold medal win and world heavyweight status are factual.",
+      "domain": "sports",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_028",
+      "claim_text": "India will become the world's largest economy surpassing the United States by 2027 according to IMF forecasts.",
+      "claim_context": "India has been growing rapidly and has already become the world's fifth-largest economy by nominal GDP. Various projections exist about India's future economic ranking.",
+      "claim_links": [
+        "https://www.imf.org/en/Publications/WEO",
+        "https://www.worldbank.org/en/country/india/overview",
+        "https://www.statista.com/statistics/263771/gdp-of-world-economy/"
+      ],
+      "confidence_score": 0.65,
+      "claim_verdict": "MOSTLY_FALSE",
+      "verdict_reasoning": "IMF forecasts do not project India surpassing the US as the world's largest economy by 2027 in nominal GDP terms. IMF WEO data (2024) shows the US with a GDP of approximately $28 trillion versus India's approximately $3.7 trillion — a roughly 7-8x gap. Some purchasing power parity (PPP) projections show India in 3rd position globally. India may surpass countries like Japan and Germany in the medium term. The claim of surpassing the US by 2027 in absolute GDP is not supported by any credible IMF forecast.",
+      "domain": "economy",
+      "region": "international",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_029",
+      "claim_text": "Bangladesh's first metro rail service began passenger operations on the Uttara-Agargaon route in December 2022.",
+      "claim_context": "The Dhaka Metro Rail project was developed to improve public transportation and reduce congestion in the capital. The first phase of the Mass Rapid Transit Line 6 connected Uttara North with Agargaon.",
+      "claim_links": [
+        "https://dmtcl.gov.bd",
+        "https://www.thedailystar.net/news/bangladesh/transport/news/dhaka-metro-rail-opens-public-3189716",
+        "https://www.worldbank.org/en/news/feature/2023/01/05/dhaka-metro-rail-a-new-era-in-urban-transport"
+      ],
+      "confidence_score": 0.96,
+      "claim_verdict": "TRUE",
+      "verdict_reasoning": "Dhaka Metro Rail Line 6 began public passenger service on December 29, 2022, on the initial Uttara North-Agargaon section. Official transport authority records and contemporaneous reporting confirm that it was Bangladesh's first metro rail service.",
+      "domain": "infrastructure",
+      "region": "bangladesh",
+      "language": "en"
+    },
+
+    {
+      "claim_id": "EVAL_030",
+      "claim_text": "Humans use only 10 percent of their brains, and activating the remaining 90 percent would unlock extraordinary mental abilities.",
+      "claim_context": "The 10-percent brain myth has circulated in popular media and self-help claims for more than a century. Modern neuroscience uses brain imaging and clinical research to study activity across the brain.",
+      "claim_links": [
+        "https://www.brainfacts.org/thinking-sensing-and-behaving/brain-development/2018/the-10-percent-myth-021518",
+        "https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/",
+        "https://www.britannica.com/story/do-we-really-use-only-10-percent-of-our-brains"
+      ],
+      "confidence_score": 0.99,
+      "claim_verdict": "FALSE",
+      "verdict_reasoning": "Neuroscience research shows that people use most regions of the brain over the course of a normal day, although not every region is maximally active at the same moment. Brain imaging, studies of brain injuries, and metabolic research all contradict the claim that 90 percent of the brain is unused. There is also no scientific evidence that activating a dormant 90 percent would produce extraordinary abilities.",
+      "domain": "science",
+      "region": "international",
+      "language": "en"
+    }
+
+  ]
+}

@@ -18,17 +18,7 @@ eggs/
 /venv/
 env/
 
-# Data Storage (local only)
-data/uploads/
-data/images/
-data/ocr/
-data/search_results/
-data/evidence/
-data/reports/
-data/logs/
-data/evaluation/
-data/cache/
-data/*.db
+
 
 # IDE
 .idea/
