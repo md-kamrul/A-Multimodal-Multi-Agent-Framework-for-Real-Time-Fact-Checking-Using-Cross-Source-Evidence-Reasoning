@@ -8,7 +8,7 @@ from backend.models.schemas import FactCheckState, JudgmentResult, Verdict
 from evaluation.evaluate import build_summary, evaluate_claims, load_dataset
 
 
-DATASET = Path("data/evaluation/eval_dataset_40claims.json")
+DATASET = Path("data/evaluation/eval_dataset_claims.json")
 
 
 def test_load_dataset_has_unique_claims():

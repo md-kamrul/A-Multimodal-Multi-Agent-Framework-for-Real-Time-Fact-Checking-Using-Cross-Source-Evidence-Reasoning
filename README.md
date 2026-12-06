@@ -160,7 +160,7 @@ compared with the dataset's `claim_verdict`.
 
    ```bash
    python -m evaluation.evaluate \
-     --dataset data/evaluation/eval_dataset_40claims.json \
+     --dataset data/evaluation/eval_dataset_claims.json \
      --limit 1
    ```
 
@@ -168,7 +168,7 @@ compared with the dataset's `claim_verdict`.
 
    ```bash
    python -m evaluation.evaluate \
-     --dataset data/evaluation/eval_dataset_40claims.json \
+     --dataset data/evaluation/eval_dataset_claims.json \
      --output data/evaluation/results.json
    ```
 

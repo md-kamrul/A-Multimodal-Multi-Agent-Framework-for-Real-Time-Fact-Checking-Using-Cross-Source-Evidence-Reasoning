@@ -1,0 +1,387 @@
+\documentclass[5p,times,twocolumn]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\journal{Journal of Information Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{A Multimodal Multi-Agent Framework for Real-Time Evidence-Grounded News Fact Checking}
+
+\author{Md. Kamrul Islam, Farhan Ishraque}
+\address{North South University, Dhaka, Bangladesh}
+
+\begin{abstract}
+The rapid dissemination of news across text and visual channels makes manual fact checking difficult to scale. This paper presents a real-time multimodal multi-agent system that decomposes news input into atomic factual claims, retrieves fresh web evidence, evaluates source credibility and evidence relationships, detects contradictions and temporal inconsistencies, and produces explainable, claim-level verdicts. The implementation combines a Streamlit interface, a FastAPI service, a SQLAlchemy-backed SQLite store, nine specialized agents, OCR, live web search, and an evidence graph. We describe the system architecture, scoring model, ablation settings, evaluation protocol, and implementation validation. The system supports English and Bangla inputs and can process text, uploaded images, mixed text--image inputs, and URLs. A 30-claim, manually annotated benchmark covers eight verdict categories, while the repository test suite provides 41 passing tests and identifies two failures caused by a missing legacy evaluation file. These results establish the system as a working research prototype rather than a fully validated production fact-checking service. The principal contribution is an auditable pipeline that separates extraction, retrieval, verification, contradiction analysis, temporal reasoning, judgment, and report generation.
+\end{abstract}
+
+\begin{keyword}
+fact checking \sep misinformation \sep multi-agent systems \sep multimodal learning \sep evidence retrieval \sep natural language processing \sep news verification
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Modern misinformation rarely consists of a single unsupported statement. A news article may combine accurate dates, misleading context, borrowed images, outdated reports, opinions, and numerical claims. Consequently, a single generated summary is insufficient for reliable verification: each part of an article should be separated, checked against independent evidence, and presented with a transparent rationale \cite{thorne2018fever,guo2022survey,augenstein2024factuality}.
+
+This work addresses that need through a claim-centric fact-checking workflow. The system accepts text, an image, or a combination of both, identifies independently verifiable claims, searches for supporting and contradicting information, assigns source credibility tiers, and aggregates evidence into a final verdict. The design emphasizes operational traceability. An agent trace records execution time and resource use, the evidence graph retains source--claim relationships, and SQLite stores the resulting reports for later inspection.
+
+The main contributions are:
+\begin{enumerate}[leftmargin=*]
+\item a modular nine-agent architecture for claim decomposition and evidence-grounded judgment;
+\item a live retrieval workflow that combines Google News RSS and DuckDuckGo search with configurable source credibility scores;
+\item an evidence graph that distinguishes support, partial support, contradiction, irrelevance, and insufficiency;
+\item claim-level and article-level verdicts with confidence, limitations, and supporting or contradicting evidence;
+\item configurable ablation switches for search, claim decomposition, source ranking, contradiction detection, temporal analysis, and image analysis;
+\item a reproducible 30-claim evaluation dataset and terminal evaluator that compares overall predicted verdicts with manual annotations.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Fact-Checking Benchmarks and Systems}
+
+Automated fact checking is commonly formulated as evidence retrieval followed by claim verification. FEVER operationalized this task using Wikipedia evidence and a three-way label \cite{thorne2018fever}. Subsequent studies have highlighted difficulties involving real-world claims, evolving evidence, and more informative verdict labels. AVERITEC proposes question--answer evidence generation and explicitly treats answerability and evidence sufficiency as part of the verification task \cite{schlichtkrull2023averitec}. LIAR provides political claim labels and metadata, but does not by itself provide a complete live retrieval pipeline \cite{wang2017liar}.
+
+ClaimBuster and related systems focus on detecting check-worthy claims before verification \cite{hassan2017claimbuster}. The proposed system extends this direction by decomposing text into atomic claims and sending every factual claim through a retrieval and adjudication workflow.
+
+\subsection{Multi-Agent Reasoning}
+
+Multi-agent systems assign distinct roles to specialized model instances and can expose intermediate reasoning artifacts. In news verification, decomposing the problem into input interpretation, claim extraction, research, evidence assessment, temporal analysis, and judgment improves diagnosability. However, specialized agents introduce propagation risks: an early extraction or retrieval error may affect all downstream decisions. The implementation therefore preserves provenance through typed Pydantic state objects and stores agent execution traces.
+
+\subsection{Multimodal Misinformation}
+
+Visual misinformation includes manipulated media, fabricated screenshots, and authentic images presented under false claims \cite{bozarth2023misinformation}. OCR alone is insufficient because it cannot establish image origin or event context. The image agent combines OCR with semantic image analysis and returns a context verdict, uncertainty, visible entities, and potential manipulation indicators. Its result is used as one consistency component rather than as direct proof of authenticity.
+
+\subsection{Sources and Temporal Consistency}
+
+Out-of-context reports and old articles reposted as breaking news demonstrate the importance of publication time and event time \cite{ciampaglia2015computational}. Source credibility is also multidimensional: primary documentation, major wire services, regional newspapers, blogs, and social posts provide different levels of reliability. The system uses a transparent five-tier domain rule with configurable numerical scores while avoiding the claim that a domain ranking alone proves correctness.
+
+\section{Novelty and Research Contributions}
+
+This project has not yet been empirically demonstrated to outperform existing fact-checking systems; consequently, the present research contribution is architectural and methodological rather than a claimed increase in benchmark accuracy. The system's novelty lies in the integration of several capabilities within a single auditable claim-verification workflow:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Unified claim-centric multimodal orchestration.} Text, uploaded images, OCR output, and URL-oriented inputs converge into the same typed pipeline. Each factual claim is routed independently through retrieval and judgment, while image context is represented as one of the consistency factors rather than as a separate black-box verdict.
+
+\item \textbf{Modular, provenance-preserving evidence graph.} Instead of exposing only a final model-generated label, the system retains source--claim edges containing URLs, snippets, source tiers, credibility scores, evidence relations, strength estimates, and independence information. This structure makes each final verdict inspectable and supports component-level ablation.
+
+\item \textbf{Integrated contradiction and temporal reasoning.} Cross-source conflicts and publication--event-time inconsistencies are evaluated as explicit pipeline stages. Their outputs are included in the Fact-Check Score, preventing supporting evidence from being counted without considering disagreement or temporal obsolescence.
+
+\item \textbf{Configurable evidence-grounded scoring.} The project combines evidence strength, source credibility, cross-source consistency, temporal consistency, and image-context consistency through a transparent weighted model. Unlike an opaque end-to-end classifier, the score and verdict band can be inspected, modified, and evaluated under controlled weight settings.
+
+\item \textbf{Claim-level explainability and practical reporting.} The system produces per-claim verdicts, confidence values, supporting evidence, contradicting evidence, limitations, a persistent agent trace, and an overall article verdict. Explanations are separated from retrieved evidence in the implementation, with model-generated summaries required to rely on provided sources.
+
+\item \textbf{A reproducible, low-cost research platform.} The FastAPI--Streamlit--SQLite implementation provides a local deployment path, search caching, configurable ablations, a JSON benchmark, and an evaluator that distinguishes pipeline errors from incorrect predictions. These resources allow future studies to test decomposition, retrieval, source ranking, contradiction detection, temporal reasoning, and multimodal components systematically.
+\end{enumerate}
+
+The principal claim for future validation is that combining these components will improve verification reliability relative to a direct single-model baseline. Establishing this contribution requires controlled experiments, human-annotated ground truth, fixed model and search configurations, ablation measurements, and statistical comparison. The initial 30-claim benchmark is intended to support this process, not to serve as evidence of superiority before those experiments are completed.
+
+\section{System Design}
+
+\subsection{Overall Architecture}
+
+The application is organized as a Streamlit presentation layer, a FastAPI backend, a central orchestrator, and nine agents. Text and image requests enter the API, receive a fact-check identifier, and are processed asynchronously. Intermediate state is accumulated in a \texttt{FactCheckState} object. After completion, the state is serialized into SQLite and optionally returned to the frontend.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{agent-pipeline.png}
+\caption{Nine-agent processing diagram. Solid lines represent required stages in the fact-checking workflow; dashed lines represent optional or configurable agent stages.}
+\label{fig:agent-diagram}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{system-pipeline.png}
+\caption{System pipeline and state flow. Optional ablation flags may skip the image, research, contradiction, or temporal stages.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{GPT-Based Language Model Integration}
+
+The system uses OpenAI GPT models through the Chat Completions API; it does not train or fine-tune a model. By default, GPT-4o is the primary model for claim extraction, research-query generation, evidence assessment, contradiction and temporal analysis, final judgment, and image understanding. GPT-4o-mini is used for selected lighter tasks, including text-only input analysis and report generation. The model names are configurable through the \texttt{OPENAI\_MODEL} and \texttt{OPENAI\_MINI\_MODEL} settings.
+
+Agent prompts request structured JSON where downstream processing requires typed fields, and inference uses a temperature of zero by default. The models support orchestration and interpretation; factual evidence is retrieved separately through web search and retained with source URLs and snippets. In particular, the judge is instructed to base its decision and explanation on evidence already present in the pipeline state. The GPT-generated output can nevertheless contain errors, so model reasoning is not treated as independent verification, and the live system requires an OpenAI API key.
+
+\subsection{Input Understanding and Claim Extraction}
+
+The input agent determines whether the request is text, image, mixed, or URL-based and whether OCR or web search is required. The claim agent converts an article or statement into atomic, independently verifiable claims. Each claim carries an identifier, text, type (factual, opinion, or prediction), importance, entities, location, date, and numeric facts. Opinions are excluded from evidence retrieval and labeled \texttt{NOT\_FACT\_CHECKABLE}.
+
+The claim decomposition stage can be disabled for ablation experiments. In that mode, the entire input is submitted as one high-importance factual claim. This configuration serves as a coarse baseline, while the decomposition-enabled configuration supports independent verification of subclaims.
+
+\subsection{Image and OCR Analysis}
+
+For image input, EasyOCR extracts visible text and an OpenAI vision model produces a semantic description. The result includes detected entities and locations, implied claims, context findings, manipulation indicators, and one of five context verdicts: authentic, misleading context, manipulated, out of context, or unknown. OCR output is inserted into the claim workflow when no accompanying text is supplied.
+
+\subsection{Evidence Retrieval and Source Ranking}
+
+The research agent generates up to five search queries per factual claim, including supporting, opposing, and official-source queries. Google News RSS is attempted first; DuckDuckGo HTML is used as a fallback if fewer than three results are obtained. Cache files reduce repeated network requests.
+
+Retrieved sources are deduplicated by URL and assigned one of five credibility tiers. The default mapping used by the implementation is summarized in Table~\ref{tab:source-tiers}. Domain rules cover government and academic sources, major international and established national news outlets, social media, and unknown domains. Unknown domains default to Tier 4; invalid URLs default to Tier 5.
+
+\begin{table}[t]
+\centering
+\caption{Source credibility tiers and default numerical scores.}
+\label{tab:source-tiers}
+\begin{tabular}{cp{4.2cm}c}
+\toprule
+\textbf{Tier} & \textbf{Source category and examples} & \textbf{Score}\\
+\midrule
+1 & Government, regulators, official organizations: \texttt{gov}, \texttt{gov.bd}, WHO, UN & 1.00\\
+2 & Highly reputable international journalism: Reuters, AP, BBC, AFP & 0.90\\
+3 & Established secondary publications: CNN, The Daily Star, Prothom Alo & 0.75\\
+4 & Unknown blogs, aggregators, or other uncategorized domains & 0.50\\
+5 & Social media and unverified or invalid sources: X, Facebook, Reddit, TikTok & 0.20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tier scores are configurable environment settings and are used when calculating the source credibility component of the Fact-Check Score. A tier represents a retrieval heuristic, not a guarantee that an individual article is accurate.
+
+\subsection{Evidence Assessment and Graph Construction}
+
+The evidence agent receives the claim and source snippets and classifies every source as \texttt{SUPPORTS}, \texttt{PARTIALLY\_SUPPORTS}, \texttt{CONTRADICTS}, \texttt{IRRELEVANT}, or \texttt{INSUFFICIENT}. It also estimates evidence strength, source independence, and possible common origin. Each assessment creates an evidence-node edge between a claim and a source.
+
+The graph stores the source URL, title, tier, credibility, relationship, strength, independence, and snippet. This structure permits downstream agents to distinguish source quantity from source independence and reduces reliance on model-produced free text.
+
+\subsection{Contradiction and Temporal Analysis}
+
+The contradiction agent compares evidence produced for a claim and reports direct, partial, temporal, or definitional conflicts. Its cross-source consistency score is initialized to $1.0$ and may decrease when conflicts are detected.
+
+The temporal agent identifies event time, source publication time, verification time, and a temporal status: current, historical, outdated, future, unconfirmed, or time inconsistent. Claims with no meaningful temporal component receive a current status and a consistency score of $1.0$. Temporal findings are used to prevent old or recirculated material from receiving an unjustified high score.
+
+\subsection{Judgment and Scoring}
+
+For claim $c$, the Fact-Check Score (FCS) is
+\begin{equation}
+\label{eq:fcs}
+S_c = 0.30 E_c + 0.25 C_c + 0.20 X_c + 0.15 T_c + 0.10 I_c,
+\end{equation}
+where $E_c$ is evidence strength, $C_c$ mean source credibility, $X_c$ cross-source consistency, $T_c$ temporal consistency, and $I_c$ image-context consistency. All terms are normalized to $[0,1]$, and weights are configurable.
+
+The numerical score is mapped to verdict bands as shown in Table~\ref{tab:verdict-bands}. Claims with no independent supporting source are assigned \texttt{UNVERIFIABLE}, regardless of the numerical score. Contradiction-only evidence produces \texttt{FALSE}; supporting and contradicting evidence together are labeled \texttt{MISLEADING}. Opinion claims are excluded from numerical scoring and receive \texttt{NOT\_FACT\_CHECKABLE}.
+
+\begin{table}[t]
+\centering
+\caption{Fact-Check Score verdict bands. The half-open intervals ensure that each score has one corresponding verdict.}
+\label{tab:verdict-bands}
+\begin{tabular}{ll}
+\toprule
+\textbf{FCS range} & \textbf{Verdict}\\
+\midrule
+$S_c \geq 0.80$ & TRUE\\
+$0.65 \leq S_c < 0.80$ & MOSTLY\_TRUE\\
+$0.50 \leq S_c < 0.65$ & PARTIALLY\_TRUE\\
+$0.35 \leq S_c < 0.50$ & MISLEADING\\
+$0.20 \leq S_c < 0.35$ & MOSTLY\_FALSE\\
+$S_c < 0.20$ & FALSE\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Article-level verdict selection is severity based. Among the claim verdicts, false receives the highest severity and most true the lowest. The overall confidence is the mean claim confidence, and the overall score is inherited from the selected claim. The judge agent additionally prompts an LLM to summarize supporting evidence, contradicting evidence, and limitations, but no evidence is generated from the prompt.
+
+\subsection{Reporting and API}
+
+The report agent produces a fact-check report containing the overall verdict, claim-level verdicts, evidence details, agent trace, duration, search count, limitations, and a recommendation to consult primary sources. JSON, text, and PDF-compatible reporting are exposed through the application. The FastAPI service also provides status polling and history retrieval.
+
+\section{Ablation and Evaluation Design}
+
+\subsection{Configurable Ablations}
+
+The central configuration exposes switches for web search, contradiction detection, temporal analysis, image analysis, source ranking, and claim decomposition. These settings permit baseline comparisons:
+\begin{itemize}[leftmargin=*]
+\item \textit{No decomposition}: submit the original text as one claim.
+\item \textit{No retrieval}: use model knowledge only.
+\item \textit{No contradiction analysis}: omit cross-source conflict detection.
+\item \textit{No temporal reasoning}: omit event and publication-time checks.
+\item \textit{No source ranking}: assign equal source credibility.
+\item \textit{No image analysis}: ignore visual context even if an image is supplied.
+\end{itemize}
+
+These configurations are intended to test whether each component improves accuracy or calibration. They are not claims of a completed ablation experiment until multiple runs are statistically analyzed.
+
+\subsection{Dataset}
+
+The repository includes a 30-item evaluation dataset in JSON format. The file metadata describes 30 claims rather than 40: the filename \texttt{eval\_dataset\_40claims.json} is historical and does not indicate 40 records. Table~\ref{tab:dataset} summarizes the label distribution. Claims cover infrastructure, science, politics, health, disasters, economics, sports, humanitarian issues, and international affairs. Thirteen claims concern Bangladesh and seventeen concern international topics. The dataset contains 30 English claims and no labeled Bangla claims.
+
+\begin{table}[t]
+\centering
+\caption{Distribution of reference verdict labels in the 30-claim evaluation set.}
+\label{tab:dataset}
+\begin{tabular}{lr}
+\toprule
+\textbf{Verdict} & \textbf{Count}\\
+\midrule
+TRUE & 5\\
+MOSTLY\_TRUE & 5\\
+PARTIALLY\_TRUE & 3\\
+MISLEADING & 4\\
+MOSTLY\_FALSE & 2\\
+FALSE & 6\\
+UNVERIFIABLE & 3\\
+NOT\_FACT\_CHECKABLE & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics}
+
+The evaluator submits every claim text to the complete pipeline and compares its overall verdict with the manually annotated \texttt{claim\_verdict}. It reports accuracy, macro accuracy, per-verdict accuracy, a confusion matrix, error count, and mean execution duration. Accuracy is
+\begin{equation}
+\mathrm{Acc} = \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}[\hat{y}_i=y_i].
+\end{equation}
+Macro accuracy averages the class-wise recall values, reducing the influence of majority verdict classes.
+
+A pipeline failure is recorded as an error and is not silently counted as a correct prediction. The evaluator exits with status 2 for invalid setup or dataset loading failures and status 0 for completed runs. This behavior prevents setup failures from being mistaken for low-quality verification.
+
+\subsection{Implementation Validation}
+
+At the time of writing, the repository test suite reported 41 passing tests and 2 failures. The failures concern a missing legacy file, \texttt{data/evaluation/evaluation\_set.jsonl}, referenced by the dataset-loader tests. The remaining tests passed across orchestrator routing, schemas, source ranking, agents, API behavior, evaluation summaries, and candidate-dataset tooling. This is implementation-level validation, not end-to-end evidence of fact-checking accuracy.
+
+\section{Results and Discussion}
+
+This section reports the data observed during repository validation. It does not report end-to-end fact-checking accuracy, because a live 30-claim pipeline run requires external API credentials and network search access that were not available in the validation session. Table~\ref{tab:validation-results} summarizes implementation validation, while Table~\ref{tab:dataset-results} summarizes the benchmark and deployment characteristics that are currently available.
+
+\begin{table}[t]
+\centering
+\caption{Observed repository validation results.}
+\label{tab:validation-results}
+\begin{tabular}{lr}
+\toprule
+\textbf{Validation item} & \textbf{Observed result}\\
+\midrule
+Tests passed & 41\\
+Tests failed & 2\\
+Total tests executed & 43\\
+Passing rate & 95.35\%\\
+Missing legacy file & \texttt{evaluation\_set.jsonl}\\
+Live fact-check accuracy & Not evaluated\\
+Live 30-claim pipeline run & Not completed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Real benchmark and system configuration data from the repository.}
+\label{tab:dataset-results}
+\begin{tabular}{lr}
+\toprule
+\textbf{Characteristic} & \textbf{Value}\\
+\midrule
+Evaluation claims & 30\\
+Bangladesh claims & 13\\
+International claims & 17\\
+English claims & 30\\
+Bangla claims & 0\\
+Verdict classes & 8\\
+Maximum search queries per claim & 5\\
+Maximum sources per claim & 10\\
+Specialized agents & 9\\
+Source credibility tiers & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The test run yielded 41 passes out of 43 tests. Both failures arose from the missing legacy dataset path \texttt{data/evaluation/evaluation\_set.jsonl}, rather than from pipeline logic covered by the tests. The observed implementation failures should be resolved before the repository is presented as fully reproducible.
+
+The benchmark contains 30 manually annotated claims with all eight verdict labels represented. The label distribution is shown in Table~\ref{tab:dataset}. The dataset is regionally divided into 13 Bangladesh-related claims and 17 international claims. It is currently English-only and, therefore, does not provide an empirical test of Bangla claim extraction or Bangla retrieval. These constraints prevent the current data from supporting claims of cross-lingual generalization.
+
+The live search and judgment stages remain to be benchmarked. Search, evidence, and judge behavior are therefore described as system capabilities and as the target of future executable evaluation. No numerical accuracy, macro accuracy, confusion matrix, latency percentile, or ablation gain is asserted without a completed run.
+
+The architecture offers several practical advantages. Claim decomposition localizes failures to individual statements. Source URLs and snippets make evidence traceable. Independent-source counting discourages treating repeated reporting as corroboration. Temporal and contradiction stages add conditions that are not represented by a conventional binary label. Finally, SQLite persistence enables later auditing.
+
+Several limitations remain. Domain-based credibility tiers are coarse heuristics and do not validate article quality. Search snippets may omit critical context. LLM evidence classification can still hallucinate or misclassify a source despite prompting constraints. Cross-source independence is not fully established by domain grouping. The score weights are initial design values and have not been statistically calibrated. The severity-based overall verdict can also be overly influenced by one strongly false claim. In addition, the current image agent is vulnerable to uncertainty about whether a photograph has been digitally altered or reposted out of context.
+
+For operational use, the system should provide calibrated abstention. \texttt{UNVERIFIABLE} should be returned whenever evidence is sparse or sources are not independent. The UI should distinguish verified evidence from model-generated explanations, and source excerpts should be shown instead of shortened snippets alone. Human experts must remain responsible for high-impact decisions.
+
+\section{Threats to Validity}
+
+External validity is limited by the 30-claim dataset, which is predominantly English and concentrated on Bangladesh and international issues. The reference annotations also reflect real-world sources and may require revalidation as events evolve.
+
+Construct validity depends on whether eight verdict categories correspond to the needs of end users. \texttt{MISLEADING} is particularly context-sensitive and may overlap with \texttt{MOSTLY\_FALSE} or \texttt{PARTIALLY\_TRUE}. Internal validity is affected by live-search variability, search-engine ranking, API availability, model changes, and cached evidence. Repeated experiments should fix model versions, timestamps, search providers, and source snapshots.
+
+Because the judge uses model-generated reasoning, same-model bias is possible. Independent human review should assess whether verdict explanations faithfully reflect retrieved evidence and whether the evidence graph contains duplicate or low-quality sources.
+
+\section{Ethical and Privacy Considerations}
+
+Fact checking can itself become an instrument of censorship or political manipulation. The system should disclose uncertainty, preserve links to primary sources, and avoid labeling satire or opinion as false. Its search and OCR pipeline uses live third-party services, while locally processed data remains in SQLite and local directories. The project documentation should clearly identify API retention policies and obtain consent before uploading sensitive images.
+
+Source ranking must not be interpreted as demographic or geographic bias justification. A low-tier publisher can publish accurate evidence, and a high-tier publisher can publish corrections or errors. Human editors should review source selection rather than replacing judgment with a domain score.
+
+\section{Future Work}
+
+Future extensions include question-answer evidence extraction following AVERITEC-style protocols, calibrated confidence estimation, multilingual retrieval for Bangla, source de-duplication based on article text, explicit contradiction resolution, and provenance for OCR and image transformations. Benchmark expansion should cover different languages, event types, adversarial phrasing, outdated sources, image--text mismatches, and non-English search results.
+
+Statistical ablation studies should report bootstrap confidence intervals and inter-annotator agreement. The system should also compare weighted evidence scoring against zero-shot and standard retrieval-augmented baselines. An adversarial test set can measure resistance to unsupported citations, fabricated source URLs, and prompt-injection text embedded in articles or images.
+
+\section{Conclusion}
+
+This paper presented a practical multi-agent framework for real-time, claim-level news verification. The implementation separates input interpretation, claim extraction, multimodal analysis, retrieval, evidence assessment, contradiction detection, temporal reasoning, adjudication, and reporting. Its evidence graph and agent trace provide auditability absent from a plain answer-generation interface.
+
+The system is not a substitute for expert fact checking. Live accuracy remains to be measured under fixed APIs and source snapshots, and the source-ranking and judgment weights require calibration. Nevertheless, the modular design establishes a complete research prototype that can support controlled ablation studies, transparent user-facing explanations, and further multilingual and multimodal research.
+
+\section*{Code and Reproducibility}
+
+The complete project source code, configuration, and evaluation resources are available in the public GitHub repository (\href{https://github.com/md-kamrul/A-Multimodal-Multi-Agent-Framework-for-Real-Time-Fact-Checking-Using-Cross-Source-Evidence-Reasoning}{project repository}). The implementation is organized under \texttt{backend/}, \texttt{frontend/}, \texttt{evaluation/}, \texttt{tests/}, and \texttt{data/evaluation/}. The evaluator is run with \texttt{python -m evaluation.evaluate --dataset data/evaluation/eval\_dataset\_40claims.json}. API keys and provider settings are loaded through environment variables. Test execution is performed with \texttt{pytest -q}.
+
+\begin{thebibliography}{10}
+
+\bibitem{thorne2018fever}
+J. Thorne, A. Vlachos, C. Christodoulopoulos, and A. Mittal,
+\textit{FEVER: a large-scale dataset for fact extraction and verification},
+in Proceedings of NAACL-HLT, 2018, pp. 809--819.
+
+\bibitem{guo2022survey}
+Z. Guo, M. Schlichtkrull, and A. Vlachos,
+\textit{A survey on automated fact-checking},
+Transactions of the Association for Computational Linguistics, vol. 10, pp. 178--206, 2022.
+
+\bibitem{augenstein2024factuality}
+I. Augenstein, C. Baldwin, M. Cha, M. Chakraborty, G. Ciampaglia, F. Corso,
+D. Diakopoulos, N. Dimitrov, E. Ferrara, P. Frishman, A. Hafner, and others,
+\textit{Factuality challenges in the era of large language models},
+arXiv preprint arXiv:2310.05189, 2023.
+
+\bibitem{schlichtkrull2023averitec}
+M. Schlichtkrull, T. J. Kirk, J. Liu, and others,
+\textit{AVERITEC: A dataset for real-world claim verification with evidence from the web},
+in Proceedings of EMNLP, 2023.
+
+\bibitem{wang2017liar}
+W. Y. Wang,
+\textit{Liar, liar pants on fire: A new benchmark dataset for fake news detection},
+in Proceedings of ACL, 2017, pp. 422--426.
+
+\bibitem{hassan2017claimbuster}
+N. Hassan, G. Arslan, C. Li, and M. Tremayne,
+\textit{Toward automated fact-checking: Detecting check-worthy factual claims by ClaimBuster},
+in Proceedings of KDD, 2017, pp. 1803--1812.
+
+\bibitem{bozarth2023misinformation}
+L. Bozarth and C. Budak,
+\textit{Research agenda for understanding and addressing social media misinformation},
+Journal of Online Trust and Safety, 2023.
+
+\bibitem{ciampaglia2015computational}
+G. L. Ciampaglia, P. Shiralkar, L. M. Rocha, J. Bollen, F. Menczer, and A. Flammini,
+\textit{Computational fact checking from knowledge networks},
+PLoS ONE, vol. 10, no. 6, e0128193, 2015.
+
+\end{thebibliography}
+
+\end{document}

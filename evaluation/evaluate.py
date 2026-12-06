@@ -1,7 +1,7 @@
 """Run the fact-checking pipeline against the evaluation dataset.
 
 Usage:
-    python -m evaluation.evaluate --dataset data/evaluation/eval_dataset_40claims.json
+    python -m evaluation.evaluate --dataset data/evaluation/eval_dataset_claims.json
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from typing import Awaitable, Callable, Sequence
 from backend.models.schemas import FactCheckState, Verdict
 
 
-DEFAULT_DATASET = Path("data/evaluation/eval_dataset_40claims.json")
+DEFAULT_DATASET = Path("data/evaluation/eval_dataset_claims.json")
 LOGGER = logging.getLogger(__name__)
 Runner = Callable[[str], Awaitable[FactCheckState]]
 
